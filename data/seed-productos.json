@@ -1,0 +1,111 @@
+[{
+    "activo": true,
+    "actualizado_en": "2026-06-21T07:12:45.479Z",
+    "categoria": "audio",
+    "creado_en": "2026-06-21T07:12:45.479Z",
+    "descripcion": "Pantalla multimedia Pioneer con Apple CarPlay inalámbrico, Android Auto y extensión USB.",
+    "nombre": "Pantalla Pioneer DMH-W3000NEX",
+    "precio": 9000,
+    "tipo": "producto"
+  },
+  {
+    "activo": true,
+    "actualizado_en": "2026-06-21T07:12:45.479Z",
+    "categoria": "audio",
+    "creado_en": "2026-06-21T07:12:45.479Z",
+    "descripcion": "Cámara de reversa para integración con pantalla multimedia.",
+    "nombre": "Cámara de reversa",
+    "precio": 2000,
+    "tipo": "producto"
+  },
+  {
+    "activo": true,
+    "actualizado_en": "2026-06-21T07:12:45.479Z",
+    "categoria": "subwoofers",
+    "creado_en": "2026-06-21T07:12:45.479Z",
+    "descripcion": "Subwoofer plano JL Audio de 10 pulgadas, doble bobina.",
+    "nombre": "Subwoofer JL Audio 10TW3-D4",
+    "precio": 12000,
+    "tipo": "producto"
+  },
+  {
+    "activo": true,
+    "actualizado_en": "2026-06-21T07:12:45.479Z",
+    "categoria": "amplificadores",
+    "creado_en": "2026-06-21T07:12:45.479Z",
+    "descripcion": "Amplificador monoblock SoundMagus modelo PK600.1.",
+    "nombre": "Amplificador SoundMagus PK600.1",
+    "precio": 5500,
+    "tipo": "producto"
+  },
+  {
+    "activo": true,
+    "actualizado_en": "2026-06-21T07:12:45.479Z",
+    "categoria": "amplificadores",
+    "creado_en": "2026-06-21T07:12:45.479Z",
+    "descripcion": "Amplificador de cuatro canales SoundMagus modelo PK700.4.",
+    "nombre": "Amplificador SoundMagus PK700.4",
+    "precio": 6200,
+    "tipo": "producto"
+  },
+ {
+    "activo": true,
+    "actualizado_en": "2026-06-21T07:12:45.479Z",
+    "categoria": "accesorios",
+    "creado_en": "2026-06-21T07:12:45.479Z",
+    "descripcion": "Kit de cableado calibre 4 de cobre libre de oxígeno para alimentar dos amplificadores.",
+    "nombre": "Kit de cables calibre 4 para dos amplificadores",
+    "precio": 6000,
+    "tipo": "producto"
+  },
+  {
+    "activo": true,
+    "actualizado_en": "2026-06-21T07:12:45.479Z",
+    "categoria": "subwoofers",
+    "creado_en": "2026-06-21T07:12:45.479Z",
+    "descripcion": "Subwoofer plano Kicker de 10 pulgadas.",
+    "nombre": "Subwoofer Kicker 10\" Flat",
+    "precio": 3600,
+    "tipo": "producto"
+  },
+  {
+    "activo": true,
+    "actualizado_en": "2026-06-21T07:12:45.479Z",
+    "categoria": "fabricacion",
+    "creado_en": "2026-06-21T07:12:45.479Z",
+    "descripcion": "Diseño y fabricación de pods direccionados para tweeters con acabado en vinilpiel.",
+    "nombre": "Fabricación de pods para tweeters",
+    "precio": 3800,
+    "tipo": "servicio"
+  },
+  {
+    "activo": true,
+    "actualizado_en": "2026-06-21T07:12:45.479Z",
+    "categoria": "fabricacion",
+    "creado_en": "2026-06-21T07:12:45.479Z",
+    "descripcion": "Base personalizada para montaje de dos amplificadores.",
+    "nombre": "Base de sujeción para 2 amplificadores",
+    "precio": 1000,
+    "tipo": "producto"
+  },
+  {
+    "activo": true,
+    "actualizado_en": "2026-06-21T07:12:45.479Z",
+    "categoria": "instalacion",
+    "creado_en": "2026-06-21T07:12:45.479Z",
+    "descripcion": "Instalación y configuración de pantalla multimedia.",
+    "nombre": "Instalación de pantalla",
+    "precio": 1300,
+    "tipo": "servicio"
+  },
+  {
+    "activo": true,
+    "actualizado_en": "2026-06-21T07:12:45.479Z",
+    "categoria": "instalacion",
+    "creado_en": "2026-06-21T07:12:45.479Z",
+    "descripcion": "Instalación e integración de cámara de reversa.",
+    "nombre": "Instalación de cámara de reversa",
+    "precio": 1500,
+    "tipo": "servicio"
+  }
+]
