@@ -20,33 +20,7 @@
 </head>
 <body>
 
-<!-- ===== LOGIN ===== -->
-<div id="login-screen" class="login-screen">
-  <div class="login-card">
-    <div class="login-brand">MC Auto Sound Design</div>
-    <div class="login-sub">Cotizador</div>
-
-    <div class="field" style="margin-top:24px">
-      <label for="l-usuario">Usuario</label>
-      <input id="l-usuario" type="text" placeholder="usuario"
-             autocomplete="username" autocorrect="off" spellcheck="false"/>
-    </div>
-
-    <div class="field">
-      <label for="l-password">Contraseña</label>
-      <input id="l-password" type="password" placeholder="••••••••"
-             autocomplete="current-password"/>
-    </div>
-
-    <div class="login-error" id="login-error"></div>
-
-    <button class="btn btn-primary" style="width:100%;margin-top:8px" onclick="handleLogin()">
-      Entrar
-    </button>
-  </div>
-</div>
-
-<div id="app" style="display:none">
+<div id="app">
 
   <!-- Status bar simulada -->
   <div class="sb">
@@ -150,6 +124,17 @@
             <input id="f-vehiculo" type="text" placeholder="Ej. Honda Civic 2022"
                    autocomplete="off" autocorrect="off" spellcheck="false"/>
           </div>
+
+          <details class="field" id="rapido-box" style="margin-bottom:14px">
+            <summary style="cursor:pointer;font-weight:500">
+              <i class="ti ti-clipboard-text"></i> Conceptos desde texto
+            </summary>
+            <textarea id="r-texto" rows="8" style="width:100%;margin-top:8px"
+              placeholder="-Amplificador 5 ch $5,600&#10;-Instalación de amplificador $1,700"></textarea>
+            <button class="btn btn-ghost" style="margin-top:8px" onclick="llenarDesdeTexto()">
+              <i class="ti ti-wand"></i> Cargar conceptos
+            </button>
+          </details>
 
           <div class="row2">
             <div class="field">
@@ -466,9 +451,9 @@
 </div><!-- /app -->
 
 <!-- Scripts -->
-<script type="module" src="js/firebase-config.js?v=2"></script>
-<script src="js/pdf.js?v=7"></script>
-<script type="module" src="js/app.js?v=8"></script>
+<script src="js/parser.js?v=2"></script>
+<script src="js/pdf.js?v=11"></script>
+<script type="module" src="js/app.js?v=12"></script>
 
 </body>
 </html>
