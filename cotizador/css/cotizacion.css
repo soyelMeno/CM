@@ -1,0 +1,398 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Poppins:ital,wght@0,400;0,700;1,700&display=swap");
+
+/*__FONTFACE__*/
+
+@page {
+  size: 810pt 1440pt;
+  margin: 0;
+}
+
+/* Bordes guía del encabezado/meta/intro: transparente = invisible. Pon #fff para ajustar. */
+:root { --guia: transparent; }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: #111111;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.document-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* Hoja física exacta: 810pt x 1440pt (11.25in x 20in) */
+.sheet {
+  position: relative;
+  width: 810pt;
+  height: 1440pt;
+  background-color: #000000;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.sheet:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* Imagen de fondo completa proporcionada por CM */
+.sheet-bg-template {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.sheet-bg-template {
+  background: var(--bg-img) center / cover no-repeat;
+}
+
+.sheet-bg-template img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Contenido principal sobre las capas de fondo */
+.sheet-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+/* Encabezado institucional */
+.doc-header {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 810pt;
+  height: 211pt;
+}
+
+.header-frame-guide {
+  position: absolute;
+  left: 81.38pt;
+  top: 21.51pt;
+  width: 702.23pt;
+  height: 188.92pt;
+  border: 0.75pt solid var(--guia);
+  pointer-events: none;
+}
+
+.brand-name {
+  position: absolute;
+  left: 269.64pt;
+  top: 95.86pt;
+  font-family: "EyesomeScript", cursive, sans-serif;
+  font-size: 29.98pt;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #f4f4f4;
+  white-space: nowrap;
+}
+
+/* Datos de la operación y título */
+.meta-section {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 810pt;
+}
+
+.meta-row {
+  position: absolute;
+  left: 48.99pt;
+  width: 236.63pt;
+  border: 0.75pt solid var(--guia);
+  display: flex;
+  align-items: flex-start;
+}
+
+.meta-row--fecha {
+  top: 211.18pt;
+  height: 35.25pt;
+}
+
+.meta-row--cliente {
+  top: 239.9pt;
+  height: 36.22pt;
+}
+
+.meta-row--vehiculo {
+  top: 269.26pt;
+  height: 36.22pt;
+}
+
+.meta-label {
+  position: absolute;
+  left: 0.38pt;
+  top: 5.05pt;
+  font-family: "Poppins", sans-serif;
+  font-size: 16.98pt;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #f4f4f4;
+  white-space: nowrap;
+}
+
+.meta-value {
+  position: absolute;
+  font-family: "Poppins", sans-serif;
+  font-size: 15.97pt;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.meta-value--fecha {
+  left: 148.84pt;
+  top: 217.85pt;
+  font-style: normal;
+}
+
+.meta-value--cliente {
+  max-width: 380pt;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  left: 140.33pt;
+  top: 253.68pt;
+  font-style: italic;
+}
+
+.meta-value--vehiculo {
+  max-width: 380pt;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  left: 160.41pt;
+  top: 283.37pt;
+  font-style: italic;
+}
+
+.doc-title {
+  position: absolute;
+  left: 546.03pt;
+  top: 216.82pt;
+  font-family: "Poppins", sans-serif;
+  font-size: 31.98pt;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.4;
+  color: #ff3131;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* Texto introductorio */
+.intro-box {
+  position: absolute;
+  left: 51.45pt;
+  top: 305.37pt;
+  width: 743.75pt;
+  min-height: 103.5pt;
+  border: 0.75pt solid var(--guia);
+  padding: 5.19pt 0.75pt 8pt 0.75pt;
+}
+
+.intro-box p {
+  font-family: "Poppins", sans-serif;
+  font-size: 16.98pt;
+  font-weight: 400;
+  line-height: 23.25pt;
+  color: #f4f4f4;
+  text-align: left;
+}
+
+/* Tabla de conceptos y partidas */
+.items-container {
+  position: absolute;
+  left: 37.22pt;
+  top: 451.67pt;
+  width: 743.1pt;
+}
+
+.items-container--continuation {
+  top: 235pt;
+}
+
+.quote-table {
+  width: 743.1pt;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: "Open Sans", sans-serif;
+  font-size: 16.87pt;
+  line-height: 22.97pt;
+  color: #ffffff;
+}
+
+.quote-table col.col-cant {
+  width: 97.99pt;
+}
+
+.quote-table col.col-desc {
+  width: 449.13pt;
+}
+
+.quote-table col.col-precio {
+  width: 97.99pt;
+}
+
+.quote-table col.col-importe {
+  width: 97.99pt;
+}
+
+.quote-table thead th {
+  height: 35.86pt;
+  font-weight: 700;
+  text-align: center;
+  vertical-align: middle;
+  border-top: 0.75pt solid #000000;
+  border-left: 0.75pt solid #000000;
+  border-right: 0.75pt solid #000000;
+  border-bottom: 0.75pt solid #d9d9d9;
+  padding: 4pt 4pt;
+}
+
+.quote-table thead th:nth-child(2) {
+  border-bottom: 0.75pt solid #000000;
+}
+
+.quote-table tbody tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.quote-table tbody td {
+  font-weight: 400;
+  vertical-align: middle;
+  border: 0.75pt solid #000000;
+  padding: 14pt 5.5pt;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.quote-table tbody td.cell-cant {
+  text-align: center;
+}
+
+.quote-table tbody td.cell-desc {
+  text-align: left;
+  padding-left: 6pt;
+  padding-right: 8pt;
+}
+
+.quote-table tbody td.cell-precio,
+.quote-table tbody td.cell-importe {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Fila de total */
+.quote-table tr.row-total td {
+  height: 35.86pt;
+  padding: 5pt 4pt;
+  font-weight: 700;
+  border-top: 0.75pt solid #000000;
+  border-bottom: 0.75pt solid #000000;
+}
+
+.quote-table tr.row-total td.total-empty-cant {
+  border-left: 0.75pt solid #000000;
+  border-right: 0.75pt solid #000000;
+}
+
+.quote-table tr.row-total td.total-empty-desc {
+  border-left: 0.75pt solid #000000;
+  border-right: 0.75pt solid #000000;
+  border-top: none;
+}
+
+.quote-table tr.row-total td.total-empty-precio {
+  border-left: 0.75pt solid #000000;
+  border-right: 0.75pt solid #000000;
+}
+
+.quote-table tr.row-total td.total-amount {
+  text-align: center;
+  white-space: nowrap;
+  border-left: 0.75pt solid #000000;
+  border-right: 0.75pt solid #000000;
+}
+
+/* Notas / Pie de página */
+.footer-notes {
+  position: absolute;
+  left: 39.14pt;
+  top: 1252.4pt;
+  width: 744pt;
+}
+
+.notes-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.notes-list li {
+  position: relative;
+  padding-left: 18.28pt;
+  font-family: "Poppins", sans-serif;
+  font-size: 18.26pt;
+  font-weight: 400;
+  line-height: 25.5pt;
+  color: #ffffff;
+}
+
+.notes-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9.42pt;
+  width: 6.75pt;
+  height: 6.75pt;
+  border-radius: 50%;
+  background-color: #ffffff;
+}
+
+@media print {
+  html,
+  body {
+    background-color: #000000 !important;
+    width: 810pt;
+    margin: 0;
+    padding: 0;
+  }
+
+  .document-root {
+    display: block;
+  }
+
+  .sheet {
+    margin: 0;
+    box-shadow: none;
+  }
+}
