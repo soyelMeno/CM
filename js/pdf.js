@@ -99,11 +99,93 @@ ${cssFinal}</style></head>
 <script>${renderJs.replace(/<\/script/gi, '<\\/script')}<\/script>
 </body></html>`;
 
-  const blob = new Blob([html], { type: 'text/html' });
-  const url  = URL.createObjectURL(blob);
-  const a    = document.createElement('a');
-  a.href = url;
-  a.download = `${state.folio}_-_${(state.cliente?.nombre || 'presupuesto').replace(/\s+/g, '_')}.html`;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  const nombreArchivo = _nombreArchivo(state);
+  await _htmlAPdf(html, nombreArchivo, fuente);
+}
+
+function _nombreArchivo(state) {
+  const cliente = (state.cliente?.nombre || '').trim().replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ');
+  return cliente ? `${state.folio} - ${cliente}.pdf` : `${state.folio}.pdf`;
+}
+
+const _CDN_H2C   = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+const _CDN_JSPDF = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+
+function _cargarScript(src, listo) {
+  if (listo()) return Promise.resolve();
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = res;
+    s.onerror = () => rej(new Error('No se pudo cargar ' + src));
+    document.head.appendChild(s);
+  });
+}
+
+const _GFONTS = 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&family=Poppins:ital,wght@0,400;0,700;1,700&display=swap';
+
+// html2canvas dibuja con las fuentes de ESTA página, así que hay que cargarlas aquí también
+async function _fuentesPagina(fuenteDataURL) {
+  if (!document.getElementById('gf-cotizacion')) {
+    const l = document.createElement('link');
+    l.id = 'gf-cotizacion'; l.rel = 'stylesheet'; l.href = _GFONTS;
+    document.head.appendChild(l);
+  }
+  try {
+    if (fuenteDataURL && ![...document.fonts].some(f => f.family.replace(/"/g, '') === 'EyesomeScript')) {
+      const f = new FontFace('EyesomeScript', `url(${fuenteDataURL})`);
+      await f.load();
+      document.fonts.add(f);
+    }
+  } catch (e) { console.warn('Fuente Eyesome no cargó', e); }
+  const cargas = ['400 16px "Poppins"', '700 16px "Poppins"', 'italic 700 16px "Poppins"',
+                  '400 16px "Open Sans"', '700 16px "Open Sans"', '400 16px "EyesomeScript"']
+    .map(f => document.fonts.load(f, 'Aáé$1').catch(() => {}));
+  await Promise.race([Promise.all(cargas), new Promise(r => setTimeout(r, 6000))]);
+}
+
+async function _htmlAPdf(html, nombreArchivo, fuente) {
+  await _cargarScript(_CDN_H2C,   () => window.html2canvas);
+  await _cargarScript(_CDN_JSPDF, () => window.jspdf);
+  await _fuentesPagina(fuente);
+
+  // Renderiza el documento en un iframe oculto de 1080px (= 810pt)
+  const iframe = document.createElement('iframe');
+  iframe.style.cssText = 'position:fixed;left:-12000px;top:0;width:1080px;height:1920px;border:0;';
+  iframe.srcdoc = html;
+  document.body.appendChild(iframe);
+
+  try {
+    await new Promise((res, rej) => {
+      iframe.onload = res;
+      setTimeout(() => rej(new Error('Tiempo agotado al preparar el documento')), 20000);
+    });
+    const doc = iframe.contentDocument;;
+    for (let i = 0; i < 200 && !doc.documentElement.hasAttribute('data-listo'); i++) {
+      await new Promise(r => setTimeout(r, 100));
+    }
+    const hojas = doc.querySelectorAll('.sheet');
+    if (!hojas.length) throw new Error('No se generaron hojas');
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ unit: 'pt', format: [810, 1440], orientation: 'portrait', compress: true });
+
+    for (let i = 0; i < hojas.length; i++) {
+      const canvas = await window.html2canvas(hojas[i], {
+        scale: 2, backgroundColor: '#000000', useCORS: true, logging: false,
+        width: 1080, height: 1920, windowWidth: 1080, windowHeight: 1920
+      });
+      if (i > 0) pdf.addPage([810, 1440], 'portrait');
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 810, 1440, undefined, 'FAST');
+      canvas.width = canvas.height = 0;            // libera memoria en iOS
+    }
+
+    const blob = pdf.output('blob');
+    const url  = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = nombreArchivo;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } finally {
+    iframe.remove();
+  }
 }

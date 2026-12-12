@@ -274,10 +274,19 @@
     formatCurrency: formatCurrency
   };
 
+  function esperarFuentes() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var cargas = [
+      '400 16px "Poppins"', '700 16px "Poppins"', 'italic 700 16px "Poppins"',
+      '400 16px "Open Sans"', '700 16px "Open Sans"', '400 16px "EyesomeScript"'
+    ].map(function (f) { return document.fonts.load(f, "Aáé$1").catch(function () {}); });
+    var limite = new Promise(function (r) { setTimeout(r, 5000); });
+    return Promise.race([Promise.all(cargas), limite]).then(function () { return document.fonts.ready; });
+  }
+
   function bootstrap() {
     if (!window.COTIZACION_DATA) return;
-    var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-    ready.then(function () {
+    esperarFuentes().then(function () {
       render(window.COTIZACION_DATA);
       document.documentElement.setAttribute("data-listo", "1");
     });
